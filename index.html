@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonas Nüsgen | Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f260; /* Neon Grün für Python/Tech Vibes */
+            --primary-dark: #0575e6; /* Tiefes Blau */
+            --bg-dark: #121212;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- VIDEO HINTERGRUND --- */
+        .video-bg {
+            position: fixed;
+            right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            opacity: 0.4; /* Video abdunkeln für Lesbarkeit */
+            filter: grayscale(80%) contrast(1.2);
+        }
+
+        /* --- HEADER / HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Profilbild mit Glühen */
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 242, 96, 0.4);
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 0;
+            background: linear-gradient(to right, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* --- CONTAINER & GLASS CARDS --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            opacity: 0; /* Für Scroll Animation */
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--primary);
+        }
+
+        /* --- TIMELINE --- */
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 20px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px; top: 0;
+            width: 10px; height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .timeline-date {
+            min-width: 120px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .skill {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill i { color: var(--primary); }
+
+        /* --- INTERACTIVE TERMINAL --- */
+        .terminal {
+            background: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+        }
+        .terminal-header {
+            background: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            gap: 8px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+        
+        .terminal-body {
+            padding: 20px;
+            color: #d4d4d4;
+        }
+        .code-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #555;
+            color: var(--primary);
+            font-family: inherit;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        .code-input:focus { outline: none; border-bottom: 1px solid var(--primary); }
+        .btn-run {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .btn-run:hover { background: #fff; }
+        
+        .output {
+            margin-top: 15px;
+            color: var(--primary);
+            min-height: 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .timeline-item { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-on-a-computer-screen-close-41656-large.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <img src="image_fd081e.jpg" alt="Jonas Nüsgen" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Jonas+N&background=00f260&color=fff&size=200'">
+        
+        <h1>JONAS NÜSGEN</h1>
+        <div class="subtitle">Industriekaufmann | Digital Enthusiast | Python Learner</div>
+        
+        <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section id="about" class="glass-card">
+            <h2><i class="fas fa-user-astronaut"></i> Über Mich</h2>
+            <p>
+                Mit einem starken Fundament im Bankwesen und der Industrie verbinde ich klassische kaufmännische Expertise mit moderner IT-Kompetenz. 
+                Mein Ziel ist es, Prozesse nicht nur zu verstehen, sondern sie durch <strong>Python</strong> und digitale Tools effizienter zu gestalten.
+            </p>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-briefcase"></i> Erfahrung</h2>
+            
+            <div class="glass-card timeline-item">
+                <div class="timeline-date">08/2024 - Heute</div>
+                <div>
+                    <h3>Ausbildung Industriekaufmann</h3>
+                    <div>MC-Bauchemie</div>
+                    <small>Fokus auf industrielle Prozesse und Chemiebranche.</small>
+                </div>
+            </div>
+
+            <div class="glass-card timeline-item">
+                <div class="timeline-date">08/2023 - 10/2023</div>
+                <div>
+                    <h3>Bankkaufmann</h3>
+                    <div>TARGOBANK AG</div>
+                    <small>Kundenberatung und Finanzdienstleistungen.</small>
+                </div>
+            </div>
+
+             <div class="glass-card timeline-item">
+                <div class="timeline-date">2019 & 2022</div>
+                <div>
+                    <h3>Praktikum Sozialamt</h3>
+                    <div>Stadt Bottrop</div>
+                    <small>Einblicke in öffentliche Verwaltungsprozesse.</small>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-code"></i> Python Labs</h2>
+            <p style="color: #ccc; margin-bottom: 20px;">Interaktive Tools direkt im Browser testen. Simulation meiner Python-Skripte.</p>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span style="color: #aaa; font-size: 0.8rem; margin-left: 10px;">waehrungsrechner.py</span>
+                </div>
+                <div class="terminal-body">
+                    <div><span style="color: #c678dd;">def</span> <span style="color: #61afef;">convert</span>(eur):</div>
+                    <div style="padding-left: 20px; color: #98c379;">rate = 1.08</div>
+                    <div style="padding-left: 20px;">return eur * rate</div>
+                    <br>
+                    <label>>> Betrag in EUR eingeben:</label>
+                    <input type="number" id="eurInput" class="code-input" placeholder="100">
+                    <button class="btn-run" onclick="runConverter()">RUN CODE</button>
+                    <div id="output1" class="output"></div>
+                </div>
+            </div>
+
+            <br>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span style="color: #aaa; font-size: 0.8rem; margin-left: 10px;">breakeven.py</span>
+                </div>
+                <div class="terminal-body">
+                    <div># Break-Even Analyse</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="number" id="fixCost" class="code-input" placeholder="Fixkosten (5000)">
+                        <input type="number" id="price" class="code-input" placeholder="Preis (50)">
+                        <input type="number" id="varCost" class="code-input" placeholder="Var. Kosten (30)">
+                    </div>
+                    <button class="btn-run" onclick="runBreakEven()">RUN ANALYSIS</button>
+                    <div id="output2" class="output"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2><i class="fas fa-layer-group"></i> Tech Stack</h2>
+            <div class="skills-grid">
+                <div class="skill"><i class="fab fa-python"></i> Python</div>
+                <div class="skill"><i class="fas fa-file-word"></i> MS Word</div>
+                <div class="skill"><i class="fas fa-file-excel"></i> Excel (Advanced)</div>
+                <div class="skill"><i class="fas fa-file-powerpoint"></i> PowerPoint</div>
+                <div class="skill"><i class="fas fa-language"></i> Deutsch (Muttersprache)</div>
+                <div class="skill"><i class="fas fa-globe-americas"></i> Englisch (Basics)</div>
+            </div>
+        </section>
+        
+        <section>
+            <h2><i class="fas fa-graduation-cap"></i> Bildung</h2>
+            <div class="glass-card">
+                <h3>Abitur (2020-2023)</h3>
+                <div>Berufskolleg Bottrop</div>
+            </div>
+            <div class="glass-card">
+                <h3>Mittlere Reife (2014-2020)</h3>
+                <div>Marie-Curie Realschule</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Scroll Animation Logic
+        const sections = document.querySelectorAll('section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Python Projekt 1 Logic
+        function runConverter() {
+            const input = document.getElementById('eurInput').value;
+            const res = (input * 1.08).toFixed(2);
+            const output = document.getElementById('output1');
+            
+            output.innerHTML = `> Processing...<br>> Ergebnis: <span style="color:white">${res} USD</span>`;
+            output.style.opacity = 0;
+            setTimeout(() => { output.style.opacity = 1; }, 100);
+        }
+
+        // Python Projekt 2 Logic
+        function runBreakEven() {
+            const fix = document.getElementById('fixCost').value || 5000;
+            const price = document.getElementById('price').value || 50;
+            const varCost = document.getElementById('varCost').value || 30;
+            const output = document.getElementById('output2');
+
+            if(Number(price) <= Number(varCost)) {
+                output.innerHTML = "> Error: Preis muss höher als variable Kosten sein!";
+                output.style.color = "red";
+                return;
+            }
+
+            const bep = Math.ceil(fix / (price - varCost));
+            output.style.color = "var(--primary)";
+            output.innerHTML = `> Calculating...<br>> Break-Even-Point erreicht bei: <strong style="color:white">${bep} Stück</strong>`;
+        }
+    </script>
+</body>
+</html>
